@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,51 +7,380 @@
 <meta name="theme-color" content="#090a0e">
 <title>VIBRANCE — Music Visualizer</title>
 <style>
-:root{--bg:#090a0e;--panel:#12151d;--panel2:#191e29;--text:#f4f6fb;--muted:#8992a4;--accent:#ff3158;--accent2:#ff7189;--line:#252b38}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25202a 0%,var(--bg) 55%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-.app{width:min(920px,100%);margin:0 auto;padding:24px 0 30px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.brand{font-size:22px;letter-spacing:.22em;font-weight:850}.brand span{color:var(--accent)}.tag{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}.live{border:1px solid #343b4a;border-radius:999px;padding:7px 11px;color:#b7c0d0;font-size:10px;letter-spacing:.15em}.hero{text-align:center;margin:18px 0 25px}.eyebrow{color:var(--accent2);font-size:10px;letter-spacing:.28em;font-weight:700}.hero h1{font-size:clamp(30px,7vw,54px);letter-spacing:-.045em;margin:9px 0 7px}.hero p{margin:0;color:var(--muted);font-size:13px}.visual-card{background:linear-gradient(145deg,#151923,#0d1017);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 22px 70px #0008}.visual-head{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 12px;color:var(--muted);font-size:10px;letter-spacing:.16em}.visual-head strong{color:#e6eaf2;font-size:10px}.screen{height:245px;border-radius:14px;background:radial-gradient(ellipse at 50% 100%,#40162455,transparent 60%),#080a10;overflow:hidden;position:relative;border:1px solid #242a36}.screen canvas{width:100%;height:100%;display:block}.screen.expanded{position:fixed;inset:0;z-index:50;height:100dvh;border-radius:0;border:0}.screen.expanded canvas{height:100%}.screen-label{position:absolute;left:14px;top:13px;font-size:9px;letter-spacing:.17em;color:#9ca6b8;pointer-events:none}.track{display:flex;align-items:center;gap:12px;padding:17px 3px 13px}.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),#222936,var(--accent2),#171b25,var(--accent));display:grid;place-items:center;flex:none;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 25%,transparent)}.disc:after{content:"";width:10px;height:10px;border-radius:50%;background:#0b0d13;border:2px solid #727b8b}.track-info{min-width:0;flex:1}.track-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-sub{font-size:11px;color:var(--muted);margin-top:4px}.time{font-size:10px;color:#a5adbb;font-variant-numeric:tabular-nums}.progress{height:4px;background:#303644;border-radius:9px;margin:0 3px 16px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px}.controls{display:flex;align-items:center;justify-content:center;gap:20px;padding-bottom:6px}.control{border:0;background:transparent;color:#dce1eb;font-size:18px;padding:9px;min-width:42px;min-height:42px}.play{width:54px;height:54px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:19px;box-shadow:0 7px 25px color-mix(in srgb,var(--accent) 35%,transparent)}.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.panel-title{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:12px}.upload{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;border:1px dashed #515a6c;border-radius:12px;background:#171c27;color:#f0f3f9;font-size:12px;font-weight:650}.upload:active,.theme:active{transform:scale(.98)}input[type=file]{display:none}.hint{font-size:10px;line-height:1.5;color:var(--muted);margin:9px 2px 0}.themes{display:flex;gap:9px;flex-wrap:wrap}.theme{width:31px;height:31px;border-radius:50%;border:2px solid transparent;outline:1px solid #41495a;background:var(--swatch);padding:0}.theme.active{outline:2px solid #f3f5fa;outline-offset:3px}.volume-row{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:11px}.volume-row input{width:100%;accent-color:var(--accent)}.footer{text-align:center;color:#646d7e;font-size:10px;letter-spacing:.08em;margin-top:22px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#202633;border:1px solid #394254;border-radius:12px;padding:10px 14px;font-size:12px;transition:.2s;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:560px){.app{padding-top:19px}.hero{margin:13px 0 20px}.screen{height:210px}.below{grid-template-columns:1fr}.visual-card{padding:11px}.controls{gap:13px}}
+:root {
+  --bg:#090a0e;
+  --panel:#12151d;
+  --text:#f4f6fb;
+  --muted:#8992a4;
+  --accent:#ff3158;
+  --accent2:#ff7189;
+  --line:#252b38;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 50% -20%,#25202a 0%,var(--bg) 55%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+.app {width:min(920px,100%);margin:auto;padding:24px 0 30px}
+.top {display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand {font-size:22px;letter-spacing:.22em;font-weight:850}
+.brand span {color:var(--accent)}
+.tag {font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
+.live {border:1px solid #343b4a;border-radius:999px;padding:7px 11px;color:#b7c0d0;font-size:10px}
+.hero {text-align:center;margin:18px 0 25px}
+.eyebrow {color:var(--accent2);font-size:10px;letter-spacing:.28em;font-weight:700}
+.hero h1 {font-size:clamp(30px,7vw,54px);margin:9px 0 7px}
+.hero p {margin:0;color:var(--muted);font-size:13px}
+.visual-card {
+  background:linear-gradient(145deg,#151923,#0d1017);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:14px;
+  box-shadow:0 22px 70px #0008;
+}
+.visual-head {display:flex;justify-content:space-between;align-items:center;padding:3px 4px 12px;color:var(--muted);font-size:10px}
+.visual-head strong {color:#e6eaf2}
+.screen {height:245px;border-radius:14px;background:#080a10;overflow:hidden;position:relative;border:1px solid #242a36}
+.screen canvas {width:100%;height:100%;display:block}
+.screen.expanded {position:fixed;inset:0;z-index:50;height:100dvh;border-radius:0}
+.screen.expanded canvas {height:100%}
+.screen-label {position:absolute;left:14px;top:13px;font-size:9px;color:#9ca6b8;pointer-events:none}
+.track {display:flex;align-items:center;gap:12px;padding:17px 3px 13px}
+.disc {width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--accent),#222936,var(--accent2),var(--accent));flex:none}
+.track-info {min-width:0;flex:1}
+.track-name {font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-sub {font-size:11px;color:var(--muted);margin-top:4px}
+.time {font-size:10px;color:#a5adbb;font-variant-numeric:tabular-nums}
+.progress {height:4px;background:#303644;border-radius:9px;margin:0 3px 16px;overflow:hidden}
+.progress>div {height:100%;width:0;background:var(--accent)}
+.controls {display:flex;align-items:center;justify-content:center;gap:20px;padding-bottom:6px}
+.control {border:0;background:transparent;color:#dce1eb;font-size:18px;padding:9px;min-width:42px;min-height:42px}
+.play {width:54px;height:54px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:19px}
+.below {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.panel {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+.panel-title {font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:12px}
+.upload {
+  display:block;
+  width:100%;
+  min-height:48px;
+  border:1px dashed #515a6c;
+  border-radius:12px;
+  background:#171c27;
+  color:#f0f3f9;
+  padding:13px;
+  font-size:12px;
+}
+.hint {font-size:10px;line-height:1.5;color:var(--muted);margin:9px 2px 0}
+.themes {display:flex;gap:12px;flex-wrap:wrap}
+.theme {width:31px;height:31px;border-radius:50%;border:2px solid transparent;outline:1px solid #41495a;background:var(--swatch);padding:0}
+.theme.active {outline:2px solid white;outline-offset:3px}
+.volume-row {display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:11px}
+.volume-row input {width:100%;accent-color:var(--accent)}
+.footer {text-align:center;color:#646d7e;font-size:10px;margin-top:22px}
+.toast {position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#202633;border:1px solid #394254;border-radius:12px;padding:10px 14px;font-size:12px;transition:.2s;pointer-events:none;max-width:90%;text-align:center;z-index:100}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px) {
+  .below {grid-template-columns:1fr}
+  .screen {height:210px}
+}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="top"><div><div class="brand">VIBRANCE<span>.</span></div><div class="tag">YOUR MUSIC. YOUR VISUALS.</div></div><div class="live">● LIVE VISUALIZER</div></header>
-  <section class="hero"><div class="eyebrow">AUDIO REACTIVE EXPERIENCE</div><h1>Feel the frequency.</h1><p>Drop in a track. Watch it come alive.</p></section>
-  <section class="visual-card">
-    <div class="visual-head"><strong>VIBRANCE / VISUALIZER</strong><span><span id="modeLabel">SPECTRUM MODE</span> &nbsp; <button id="fullscreen" style="background:none;border:0;color:#dce1eb;font-size:12px;padding:4px">⛶ EXPAND</button></span></div>
-    <div class="screen"><canvas id="visual" aria-label="Audio visualizer"></canvas><div class="screen-label">AUDIO OUTPUT · REAL TIME</div></div>
-    <div class="track"><div class="disc"></div><div class="track-info"><div class="track-name" id="trackName">No track selected</div><div class="track-sub" id="trackStatus">Upload an audio file to begin</div></div><div class="time" id="clock">0:00 / 0:00</div></div>
-    <div class="progress"><div id="progressFill"></div></div>
-    <div class="controls"><button class="control" id="restart" aria-label="Restart">↺</button><button class="play" id="play" aria-label="Play">▶</button><button class="control" id="switch" aria-label="Switch visualizer">〰</button></div>
-  </section>
-  <section class="below">
-    <div class="panel"><div class="panel-title">01 / YOUR TRACK</div><label class="upload" for="fileInput">＋ &nbsp; Choose audio file</label><input id="fileInput" type="file" accept="audio/*"><p class="hint">Choose an audio file stored on your device. Your track stays in this browser session.</p></div>
-    <div class="panel"><div class="panel-title">02 / COLOR THEME</div><div class="themes"><button class="theme active" data-color="#ff3158" style="--swatch:#ff3158" aria-label="Crimson"></button><button class="theme" data-color="#52c7ff" style="--swatch:#52c7ff" aria-label="Ice blue"></button><button class="theme" data-color="#a78bfa" style="--swatch:#a78bfa" aria-label="Violet"></button><button class="theme" data-color="#f2f4f8" style="--swatch:#f2f4f8" aria-label="Monochrome"></button><button class="theme" data-color="#ffad42" style="--swatch:#ffad42" aria-label="Amber"></button></div><div class="volume-row"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"><span id="volumeValue">85%</span></div></div>
-  </section>
-  <div class="footer">VIBRANCE · VERSION 1.0 · MADE FOR THE MUSIC</div>
+<header class="top">
+  <div>
+    <div class="brand">VIBRANCE<span>.</span></div>
+    <div class="tag">YOUR MUSIC. YOUR VISUALS.</div>
+  </div>
+  <div class="live">● LIVE VISUALIZER</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">AUDIO REACTIVE EXPERIENCE</div>
+  <h1>Feel the frequency.</h1>
+  <p>Drop in a track. Watch it come alive.</p>
+</section>
+
+<section class="visual-card">
+  <div class="visual-head">
+    <strong>VIBRANCE / VISUALIZER</strong>
+    <span>
+      <span id="modeLabel">SPECTRUM MODE</span>
+      <button id="fullscreen" style="background:none;border:0;color:white">⛶ EXPAND</button>
+    </span>
+  </div>
+  <div class="screen">
+    <canvas id="visual"></canvas>
+    <div class="screen-label">AUDIO OUTPUT · REAL TIME</div>
+  </div>
+  <div class="track">
+    <div class="disc"></div>
+    <div class="track-info">
+      <div class="track-name" id="trackName">No track selected</div>
+      <div class="track-sub" id="trackStatus">Upload an audio file to begin</div>
+    </div>
+    <div class="time" id="clock">0:00 / 0:00</div>
+  </div>
+  <div class="progress"><div id="progressFill"></div></div>
+  <div class="controls">
+    <button class="control" id="restart">↺</button>
+    <button class="play" id="play">▶</button>
+    <button class="control" id="switch">〰</button>
+  </div>
+</section>
+
+<section class="below">
+  <div class="panel">
+    <div class="panel-title">01 / YOUR TRACK</div>
+    <input
+      class="upload"
+      id="fileInput"
+      type="file"
+      accept=".mp3,.m4a,.wav,.aac,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/aac,audio/ogg"
+    >
+    <p class="hint">Select an audio file from your iPhone. MP3, M4A, WAV, AAC and OGG supported.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">02 / COLOR THEME</div>
+    <div class="themes">
+      <button class="theme active" data-color="#ff3158" style="--swatch:#ff3158" aria-label="Crimson"></button>
+      <button class="theme" data-color="#52c7ff" style="--swatch:#52c7ff" aria-label="Ice blue"></button>
+      <button class="theme" data-color="#a78bfa" style="--swatch:#a78bfa" aria-label="Violet"></button>
+      <button class="theme" data-color="#f2f4f8" style="--swatch:#f2f4f8" aria-label="Monochrome"></button>
+      <button class="theme" data-color="#ffad42" style="--swatch:#ffad42" aria-label="Amber"></button>
+    </div>
+    <div class="volume-row">
+      <span>VOL</span>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85">
+      <span id="volumeValue">85%</span>
+    </div>
+  </div>
+</section>
+
+<div class="footer">VIBRANCE · VERSION 1.0 · MADE FOR THE MUSIC</div>
 </main>
+
 <div class="toast" id="toast"></div>
-<audio id="audio" playsinline crossorigin="anonymous"></audio>
+<audio id="audio" playsinline></audio>
+
 <script>
 (()=>{
-const $=id=>document.getElementById(id), audio=$('audio'),canvas=$('visual'),ctx=canvas.getContext('2d');let ac=null,analyser=null,source=null,data=null,wave=null,playing=false,mode=0,raf=0,objectUrl=null,color='#ff3158',loaded=false;
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0)}
-function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function time(s){if(!isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
-function setupAudio(){if(ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Audio visualization is not supported in this browser.');return}ac=new AC();analyser=ac.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.82;source=ac.createMediaElementSource(audio);source.connect(analyser);analyser.connect(ac.destination);data=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize)}
-function draw(){const W=canvas.clientWidth,H=canvas.clientHeight;ctx.clearRect(0,0,W,H);if(!analyser){idle(W,H);raf=requestAnimationFrame(draw);return}if(mode===0){analyser.getByteFrequencyData(data);const n=52,gap=3,bw=(W-(n-1)*gap)/n;for(let i=0;i<n;i++){let v=data[Math.floor(i*data.length/n)]/255;let h=Math.max(3,v*(H*.76));const grad=ctx.createLinearGradient(0,H-h,0,H);grad.addColorStop(0,color);grad.addColorStop(1,color+'33');ctx.fillStyle=grad;roundRect(ctx,i*(bw+gap),H-h,bw,h,3)}}else{analyser.getByteTimeDomainData(wave);ctx.beginPath();for(let i=0;i<wave.length;i++){const x=i/(wave.length-1)*W,y=(wave[i]/255)*H;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.lineWidth=2.5;ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;ctx.lineTo(W,H/2);ctx.lineTo(0,H/2);ctx.closePath();ctx.fillStyle=color+'13';ctx.fill()}raf=requestAnimationFrame(draw)}
-function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
-function idle(W,H){const t=Date.now()/700;const n=52,g=3,bw=(W-(n-1)*g)/n;for(let i=0;i<n;i++){let v=.06+Math.abs(Math.sin(i*.32+t))*.10;let h=v*H;ctx.fillStyle=color+'66';roundRect(ctx,i*(bw+g),H-h,bw,h,3)}}
-function startDraw(){cancelAnimationFrame(raf);draw()}
-$('fileInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('audio/')){toast('Please choose an audio file.');return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);audio.src=objectUrl;$('trackName').textContent=f.name;$('trackStatus').textContent='READY TO PLAY';$('progressFill').style.width='0%';loaded=true;setupAudio();$('play').textContent='▶';playing=false;toast('Track loaded. Press play to start.');});
-$('play').addEventListener('click',async()=>{if(!loaded){toast('Choose an audio file first.');return}setupAudio();if(!ac)return;if(ac.state==='suspended')await ac.resume();if(audio.paused){try{await audio.play();playing=true;$('play').textContent='Ⅱ';$('trackStatus').textContent='NOW PLAYING';startDraw()}catch(err){toast('Tap play again to start audio.')}}else{audio.pause();playing=false;$('play').textContent='▶';$('trackStatus').textContent='PAUSED'}});
-$('restart').addEventListener('click',()=>{if(!loaded)return;audio.currentTime=0;if(audio.paused){audio.play().then(()=>{$('play').textContent='Ⅱ';playing=true}).catch(()=>{});}});
-$('fullscreen').addEventListener('click',()=>{const screen=document.querySelector('.screen');screen.classList.toggle('expanded');$('fullscreen').textContent=screen.classList.contains('expanded')?'✕ CLOSE':'⛶ EXPAND';resize()});
-$('switch').addEventListener('click',()=>{mode=1-mode;$('modeLabel').textContent=mode?'WAVEFORM MODE':'SPECTRUM MODE';toast(mode?'Waveform mode':'Spectrum mode')});
-$('volume').addEventListener('input',e=>{audio.volume=Number(e.target.value);$('volumeValue').textContent=Math.round(audio.volume*100)+'%'});audio.volume=.85;
-document.querySelectorAll('.theme').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');color=b.dataset.color;document.documentElement.style.setProperty('--accent',color);document.documentElement.style.setProperty('--accent2',color+'cc')}));
-audio.addEventListener('timeupdate',()=>{const d=audio.duration||0;$('clock').textContent=time(audio.currentTime)+' / '+time(d);$('progressFill').style.width=d?(audio.currentTime/d*100)+'%':'0%'});audio.addEventListener('ended',()=>{playing=false;$('play').textContent='▶';$('trackStatus').textContent='PLAYBACK FINISHED'});audio.addEventListener('error',()=>toast('This audio file could not be played. Try another file.'));
-window.addEventListener('resize',resize);resize();startDraw();
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+const canvas=$('visual');
+const ctx=canvas.getContext('2d');
+
+let ac=null,analyser=null,source=null,data=null,wave=null;
+let mode=0,raf=0,objectUrl=null,color='#ff3158',loaded=false;
+
+function resize(){
+  const r=canvas.getBoundingClientRect();
+  const d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.floor(r.width*d));
+  canvas.height=Math.max(1,Math.floor(r.height*d));
+  ctx.setTransform(d,0,0,d,0,0);
+}
+
+function toast(s){
+  const t=$('toast');
+  t.textContent=s;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function time(s){
+  if(!isFinite(s))return '0:00';
+  return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+}
+
+function setupAudio(){
+  if(ac)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast('Audio visualization is not supported in this browser.');return false;}
+  try{
+    ac=new AC();
+    analyser=ac.createAnalyser();
+    analyser.fftSize=256;
+    analyser.smoothingTimeConstant=.82;
+    source=ac.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(ac.destination);
+    data=new Uint8Array(analyser.frequencyBinCount);
+    wave=new Uint8Array(analyser.fftSize);
+    return true;
+  }catch(e){
+    toast('Could not initialize audio visualization.');
+    return false;
+  }
+}
+
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();
+  c.roundRect(x,y,w,h,r);
+  c.fill();
+}
+
+function idle(W,H){
+  const t=Date.now()/700;
+  const n=52,g=3,bw=(W-(n-1)*g)/n;
+  for(let i=0;i<n;i++){
+    const v=.06+Math.abs(Math.sin(i*.32+t))*.10;
+    const h=v*H;
+    ctx.fillStyle=color+'66';
+    roundRect(ctx,i*(bw+g),H-h,bw,h,3);
+  }
+}
+
+function draw(){
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  ctx.clearRect(0,0,W,H);
+  if(!analyser){
+    idle(W,H);
+    raf=requestAnimationFrame(draw);
+    return;
+  }
+
+  if(mode===0){
+    analyser.getByteFrequencyData(data);
+    const n=52,gap=3,bw=(W-(n-1)*gap)/n;
+    for(let i=0;i<n;i++){
+      const v=data[Math.floor(i*data.length/n)]/255;
+      const h=Math.max(3,v*(H*.76));
+      const grad=ctx.createLinearGradient(0,H-h,0,H);
+      grad.addColorStop(0,color);
+      grad.addColorStop(1,color+'33');
+      ctx.fillStyle=grad;
+      roundRect(ctx,i*(bw+gap),H-h,bw,h,3);
+    }
+  }else{
+    analyser.getByteTimeDomainData(wave);
+    ctx.beginPath();
+    for(let i=0;i<wave.length;i++){
+      const x=i/(wave.length-1)*W;
+      const y=(wave[i]/255)*H;
+      if(i===0)ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+    ctx.lineWidth=2.5;
+    ctx.strokeStyle=color;
+    ctx.shadowColor=color;
+    ctx.shadowBlur=13;
+    ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+  raf=requestAnimationFrame(draw);
+}
+
+function startDraw(){
+  cancelAnimationFrame(raf);
+  draw();
+}
+
+$('fileInput').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+
+  const allowed=/\.(mp3|m4a|wav|aac|ogg)$/i.test(f.name);
+  if(!allowed){
+    toast('Choose an MP3, M4A, WAV, AAC or OGG file.');
+    return;
+  }
+
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(f);
+  audio.src=objectUrl;
+  $('trackName').textContent=f.name;
+  $('trackStatus').textContent='READY TO PLAY';
+  $('progressFill').style.width='0%';
+  loaded=true;
+  setupAudio();
+  $('play').textContent='▶';
+  toast('Track loaded. Press play to start.');
+});
+
+$('play').addEventListener('click',async()=>{
+  if(!loaded){toast('Choose an audio file first.');return;}
+  if(!setupAudio())return;
+  if(ac.state==='suspended')await ac.resume();
+
+  if(audio.paused){
+    try{
+      await audio.play();
+      $('play').textContent='Ⅱ';
+      $('trackStatus').textContent='NOW PLAYING';
+      startDraw();
+    }catch(e){
+      toast('Unable to play this file. Try another audio file.');
+    }
+  }else{
+    audio.pause();
+    $('play').textContent='▶';
+    $('trackStatus').textContent='PAUSED';
+  }
+});
+
+$('restart').addEventListener('click',()=>{
+  if(!loaded)return;
+  audio.currentTime=0;
+  if(audio.paused){
+    audio.play().then(()=>{
+      $('play').textContent='Ⅱ';
+    }).catch(()=>toast('Press play to start.'));
+  }
+});
+
+$('fullscreen').addEventListener('click',()=>{
+  const screen=document.querySelector('.screen');
+  screen.classList.toggle('expanded');
+  $('fullscreen').textContent=screen.classList.contains('expanded')?'✕ CLOSE':'⛶ EXPAND';
+  resize();
+});
+
+$('switch').addEventListener('click',()=>{
+  mode=1-mode;
+  $('modeLabel').textContent=mode?'WAVEFORM MODE':'SPECTRUM MODE';
+  toast(mode?'Waveform mode':'Spectrum mode');
+});
+
+$('volume').addEventListener('input',e=>{
+  audio.volume=Number(e.target.value);
+  $('volumeValue').textContent=Math.round(audio.volume*100)+'%';
+});
+audio.volume=.85;
+
+document.querySelectorAll('.theme').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    color=b.dataset.color;
+    document.documentElement.style.setProperty('--accent',color);
+    document.documentElement.style.setProperty('--accent2',color+'cc');
+  });
+});
+
+audio.addEventListener('timeupdate',()=>{
+  const d=audio.duration||0;
+  $('clock').textContent=time(audio.currentTime)+' / '+time(d);
+  $('progressFill').style.width=d?(audio.currentTime/d*100)+'%':'0%';
+});
+
+audio.addEventListener('ended',()=>{
+  $('play').textContent='▶';
+  $('trackStatus').textContent='PLAYBACK FINISHED';
+});
+
+audio.addEventListener('error',()=>{
+  if(loaded)toast('This audio file could not be played. Try another file.');
+});
+
+window.addEventListener('resize',resize);
+resize();
+startDraw();
 })();
 </script>
 </body>
